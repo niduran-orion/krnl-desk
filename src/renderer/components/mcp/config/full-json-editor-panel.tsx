@@ -1,0 +1,336 @@
+import { useState, useEffect } from 'react';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { FileText, Code } from 'lucide-react';
+import { FormMCPConfig } from './FormMCPConfig';
+import { FullJSONEditor } from './FullJSONEditor';
+import { MCPServerPreview } from './mcp-server-preview';
+import { RuntimeChoiceDialog, RuntimeErrorType } from '@/components/runtime/RuntimeChoiceDialog';
+import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
+import { MCPServerConfig, MCPTool } from '@/types/mcp';
+
+interface FullJSONEditorPanelProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+interface ServerTestState {
+  testing: boolean;
+  result: { success: boolean; message: string } | null;
+  tools: MCPTool[];
+}
+
+export function FullJSONEditorPanel({ isOpen, onClose }: FullJSONEditorPanelProps) {
+  const { t } = useTranslation('mcp');
+  const [activeTab, setActiveTab] = useState<'form' | 'custom'>('form');
+  const [mcpConfig, setMcpConfig] = useState<{ mcpServers: Record<string, any> } | null>(null);
+  const [serverTests, setServerTests] = useState<Record<string, ServerTestState>>({});
+
+  const [runtimeDialogState, setRuntimeDialogState] = useState<{
+    isOpen: boolean;
+    errorType: RuntimeErrorType | null;
+    serverName: string;
+    serverId: string;
+    testConfig: MCPServerConfig | null;
+    metadata: {
+      systemPath?: string;
+      runtimeType?: 'node' | 'python';
+      runtimeVersion?: string;
+    };
+  }>({
+    isOpen: false,
+    errorType: null,
+    serverName: '',
+    serverId: '',
+    testConfig: null,
+    metadata: {},
+  });
+
+  // Load current MCP configuration
+  useEffect(() => {
+    if (isOpen) {
+      loadMCPConfiguration();
+    }
+  }, [isOpen]);
+
+  const loadMCPConfiguration = async () => {
+    try {
+      const result = await window.krnl.mcp.loadConfiguration();
+      if (result.success && result.data) {
+        setMcpConfig(result.data);
+      }
+    } catch (error) {
+      console.error('Failed to load MCP configuration:', error);
+    }
+  };
+
+  const handleTestServer = async (serverId: string, serverConfig: any) => {
+    // Start testing
+    setServerTests(prev => ({
+      ...prev,
+      [serverId]: { testing: true, result: null, tools: [] }
+    }));
+
+    try {
+      // Auto-detect transport type if not provided
+      let transportType = serverConfig.transport || serverConfig.type;
+      if (!transportType) {
+        if (serverConfig.command) {
+          transportType = 'stdio';
+        } else if (serverConfig.url || serverConfig.baseUrl) {
+          transportType = 'http';
+        }
+      }
+
+      const testConfig: MCPServerConfig = {
+        id: `test-${serverId}-${Date.now()}`,
+        name: serverConfig.name || serverId,
+        transport: transportType,
+        command: serverConfig.command,
+        args: serverConfig.args || [],
+        env: serverConfig.env || {},
+        baseUrl: serverConfig.baseUrl || serverConfig.url,
+        headers: serverConfig.headers
+      };
+
+      const result = await window.krnl.mcp.testConnection(testConfig);
+
+      // Handle runtime-specific errors
+      if (!result.success && ((result as any).errorCode === 'RUNTIME_CHOICE_REQUIRED' || (result as any).errorCode === 'RUNTIME_NOT_FOUND')) {
+        setServerTests(prev => ({
+          ...prev,
+          [serverId]: { testing: false, result: null, tools: [] }
+        }));
+        setRuntimeDialogState({
+          isOpen: true,
+          errorType: (result as any).errorCode,
+          serverName: serverConfig.name || serverId,
+          serverId,
+          testConfig,
+          metadata: (result as any).metadata || {},
+        });
+        return;
+      }
+
+      setServerTests(prev => ({
+        ...prev,
+        [serverId]: {
+          testing: false,
+          result: {
+            success: result.success,
+            message: result.success
+              ? t('config.test.success_message')
+              : result.error || t('config.test.failed_message')
+          },
+          tools: result.data || []
+        }
+      }));
+    } catch (error) {
+      setServerTests(prev => ({
+        ...prev,
+        [serverId]: {
+          testing: false,
+          result: { success: false, message: (error as Error).message || t('config.test.error_message') },
+          tools: []
+        }
+      }));
+    }
+  };
+
+  const handleRuntimeUseSystem = async () => {
+    if (!runtimeDialogState.testConfig || !runtimeDialogState.serverId) return;
+
+    setServerTests(prev => ({
+      ...prev,
+      [runtimeDialogState.serverId]: { testing: true, result: null, tools: [] }
+    }));
+
+    try {
+      const modifiedConfig = {
+        ...runtimeDialogState.testConfig,
+        runtime: {
+          ...runtimeDialogState.testConfig.runtime!,
+          source: 'system' as const
+        }
+      };
+
+      const result = await window.krnl.mcp.testConnection(modifiedConfig);
+
+      setServerTests(prev => ({
+        ...prev,
+        [runtimeDialogState.serverId]: {
+          testing: false,
+          result: {
+            success: result.success,
+            message: result.success
+              ? t('config.test.success_with_system_runtime')
+              : result.error || t('config.test.failed_message')
+          },
+          tools: result.data || []
+        }
+      }));
+    } catch (error: any) {
+      setServerTests(prev => ({
+        ...prev,
+        [runtimeDialogState.serverId]: {
+          testing: false,
+          result: { success: false, message: error.message || t('config.test.error_message') },
+          tools: []
+        }
+      }));
+    }
+  };
+
+  const handleRuntimeInstallKrnl = async () => {
+    if (!runtimeDialogState.testConfig || !runtimeDialogState.serverId) return;
+
+    setServerTests(prev => ({
+      ...prev,
+      [runtimeDialogState.serverId]: { testing: true, result: null, tools: [] }
+    }));
+
+    try {
+      const toastId = toast.loading(t('config.runtime.installing'));
+
+      const installResult = await window.krnl.mcp.installRuntime(
+        runtimeDialogState.metadata.runtimeType!,
+        runtimeDialogState.metadata.runtimeVersion!
+      );
+
+      if (!installResult.success) {
+        throw new Error(installResult.error || 'Failed to install runtime');
+      }
+
+      const result = await window.krnl.mcp.testConnection(runtimeDialogState.testConfig);
+
+      toast.success(t('config.runtime.installed'), { id: toastId });
+
+      setServerTests(prev => ({
+        ...prev,
+        [runtimeDialogState.serverId]: {
+          testing: false,
+          result: {
+            success: result.success,
+            message: result.success
+              ? t('config.test.success_with_new_runtime')
+              : result.error || t('config.test.failed_message')
+          },
+          tools: result.data || []
+        }
+      }));
+    } catch (error: any) {
+      toast.error(`${t('config.runtime.install_failed')}: ${error.message}`);
+      setServerTests(prev => ({
+        ...prev,
+        [runtimeDialogState.serverId]: {
+          testing: false,
+          result: { success: false, message: error.message || t('config.test.error_message') },
+          tools: []
+        }
+      }));
+    }
+  };
+
+  return (
+    <Sheet open={isOpen} onOpenChange={onClose}>
+      <SheetContent side="right" className="w-[900px] sm:max-w-[90vw] overflow-y-auto" showClose={false}>
+        <SheetHeader>
+          <SheetTitle>{t('config.full_editor.panel_title')}</SheetTitle>
+        </SheetHeader>
+
+        <div className="py-6">
+          <div className="grid grid-cols-2 gap-6">
+            {/* Left Column: Tabs */}
+            <div className="space-y-4">
+              <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as 'form' | 'custom')}>
+                <TabsList className="grid w-full grid-cols-2">
+                  <TabsTrigger value="form" className="flex items-center gap-2">
+                    <FileText className="h-4 w-4" />
+                    {t('config.add_tabs.form')}
+                  </TabsTrigger>
+                  <TabsTrigger value="custom" className="flex items-center gap-2">
+                    <Code className="h-4 w-4" />
+                    {t('config.add_tabs.custom')}
+                  </TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="form" className="mt-6" forceMount hidden={activeTab !== 'form'}>
+                  <FormMCPConfig
+                    serverId={null}
+                    onClose={onClose}
+                  />
+                </TabsContent>
+
+                <TabsContent value="custom" className="mt-6" forceMount hidden={activeTab !== 'custom'}>
+                  <FullJSONEditor
+                    onClose={onClose}
+                    onConfigChange={setMcpConfig}
+                  />
+                </TabsContent>
+              </Tabs>
+            </div>
+
+            {/* Right Column: Active MCP Servers Preview */}
+            <div className="space-y-4">
+              {mcpConfig && mcpConfig.mcpServers && Object.keys(mcpConfig.mcpServers).length > 0 ? (
+                <Card className="border border-border">
+                  <CardHeader>
+                    <CardTitle className="text-lg">{t('config.preview.active_servers')}</CardTitle>
+                    <CardDescription>
+                      {t('config.preview.startup_note')}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {Object.entries(mcpConfig.mcpServers).map(([id, config]: [string, any]) => {
+                        const testState = serverTests[id] || {
+                          testing: false,
+                          result: null,
+                          tools: []
+                        };
+
+                        return (
+                          <MCPServerPreview
+                            key={id}
+                            serverName={config.name || id}
+                            isValidJSON={true}
+                            testResult={testState.result}
+                            tools={testState.tools}
+                            isTestingConnection={testState.testing}
+                            isLoadingTools={testState.testing}
+                            onTestConnection={() => handleTestServer(id, config)}
+                          />
+                        );
+                      })}
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : (
+                <Card className="border border-border bg-muted/30">
+                  <CardContent className="pt-6">
+                    <div className="text-center text-muted-foreground py-12">
+                      <p className="text-sm">{t('config.preview.no_servers')}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          </div>
+        </div>
+      </SheetContent>
+
+      {/* Runtime Choice Dialog */}
+      <RuntimeChoiceDialog
+        open={runtimeDialogState.isOpen}
+        onClose={() => setRuntimeDialogState({ isOpen: false, errorType: null, serverName: '', serverId: '', testConfig: null, metadata: {} })}
+        errorType={runtimeDialogState.errorType!}
+        serverName={runtimeDialogState.serverName}
+        metadata={runtimeDialogState.metadata}
+        onUseSystem={handleRuntimeUseSystem}
+        onInstallKrnl={handleRuntimeInstallKrnl}
+      />
+    </Sheet>
+  );
+}

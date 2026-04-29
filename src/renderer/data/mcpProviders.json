@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-01-14",
+  "providers": [
+    {
+      "id": "levante-store",
+      "name": "Levante MCP Store",
+      "description": "Official curated MCP servers from multiple sources",
+      "icon": "star",
+      "type": "api",
+      "endpoint": "/api/mcps.json",
+      "enabled": true,
+      "homepage": "https://levante.dev"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+import { useState, useEffect } from 'react';
+import { getRendererLogger } from '@/services/logger';
+
+const logger = getRendererLogger();
+
+export const useAIConfig = () => {
+  const [config, setConfig] = useState({
+    baseSteps: 5,
+    maxSteps: 20,
+    mermaidValidation: true,
+    mcpDiscovery: true,
+  });
+
+  const [state, setState] = useState({
+    saving: false,
+    saved: false
+  });
+
+  useEffect(() => {
+    loadConfig();
+  }, []);
+
+  const loadConfig = async () => {
+    try {
+      const aiConfig = await window.krnl.preferences.get('ai');
+      setConfig(prev => ({
+        ...prev,
+        baseSteps: aiConfig?.data?.baseSteps || 5,
+        maxSteps: aiConfig?.data?.maxSteps || 20,
+        mermaidValidation: aiConfig?.data?.mermaidValidation !== false,
+        mcpDiscovery: aiConfig?.data?.mcpDiscovery !== false
+      }));
+    } catch (error) {
+      logger.preferences.error('Error loading AI steps configuration', {
+        error: error instanceof Error ? error.message : error
+      });
+    }
+  };
+
+  const handleSave = async () => {
+    setState(prev => ({ ...prev, saving: true, saved: false }));
+
+    try {
+      await window.krnl.preferences.set('ai', {
+        baseSteps: config.baseSteps,
+        maxSteps: config.maxSteps,
+        mermaidValidation: config.mermaidValidation,
+        mcpDiscovery: config.mcpDiscovery
+      });
+
+      setState(prev => ({ ...prev, saving: false, saved: true }));
+
+      setTimeout(() => {
+        setState(prev => ({ ...prev, saved: false }));
+      }, 3000);
+    } catch (error) {
+      logger.preferences.error('Error saving AI steps configuration', {
+        baseSteps: config.baseSteps,
+        maxSteps: config.maxSteps,
+        error: error instanceof Error ? error.message : error
+      });
+      setState(prev => ({ ...prev, saving: false }));
+    }
+  };
+
+  return {
+    config,
+    setConfig,
+    state,
+    handleSave
+  };
+};

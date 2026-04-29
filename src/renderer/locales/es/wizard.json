@@ -1,0 +1,194 @@
+{
+  "language": {
+    "title": "Elige tu idioma",
+    "title_bilingual": "Choose your language / Elige tu idioma",
+    "description": "Selecciona tu idioma preferido para Krnl",
+    "detected": "Detectado desde tu sistema",
+    "change_later": "Puedes cambiar esto más tarde en Configuración",
+    "select_language": "Selecciona tu idioma"
+  },
+  "welcome": {
+    "title": "Bienvenido a Krnl",
+    "subtitle": "Tu Asistente de IA Personal y Seguro",
+    "description": "Krnl acerca la IA a todos, no solo a usuarios técnicos. Nos enfocamos en:",
+    "features": {
+      "privacy": {
+        "title": "Privacidad Primero",
+        "description": "Todas las conversaciones permanecen en tu dispositivo"
+      },
+      "multi_provider": {
+        "title": "Acceso Multi-Proveedor",
+        "description": "Elige entre más de 100 modelos de IA"
+      },
+      "local_storage": {
+        "title": "Almacenamiento Local",
+        "description": "Sin sincronización en la nube, sin seguimiento"
+      },
+      "mcp_support": {
+        "title": "Soporte MCP",
+        "description": "Extiende la IA con herramientas poderosas"
+      }
+    },
+    "get_started": "¡Configuremos todo en solo unos pasos!",
+    "analytics": {
+      "checkbox_label": "Ayuda a mejorar la aplicación compartiendo información mínima",
+      "info_button_aria": "Más información sobre el uso de datos",
+      "yes": "Sí",
+      "no": "No",
+      "yes_description": "Sí, comparto información mínima para ayudar a mejorar la aplicación",
+      "no_description": "No, no comparto información mínima para ayudar a mejorar la aplicación",
+      "modal": {
+        "title": "Qué Datos Recopilamos",
+        "description": "Respetamos tu privacidad. Si aceptas, recopilamos solo datos mínimos y anónimos para mejorar Krnl.",
+        "collected_title": "Lo que recopilamos:",
+        "collected_items": {
+          "number_of_logins": "Número de veces que abres la aplicación y cuándo",
+          "mcp_count": "Qué servidores MCP estás usando",
+          "conversation_count": "Número de conversaciones creadas",
+          "providers_count": "Proveedores que has configurado",
+          "models_count": "Número de modelos que has configurado por proveedor",
+          "version_and_so_on": "Versión y software de tu sistema operativo cuando usas la aplicación"
+        },
+        "not_collected_title": "Lo que NO recopilamos:",
+        "not_collected_items": {
+          "conversation_content": "Contenido de tus conversaciones",
+          "personal_info": "Ninguna información personal o identificable"
+        },
+        "anonymous_id": "Se genera un ID anónimo para ayudarnos a entender patrones de uso sin identificarte personalmente.",
+        "close_button": "Entendido"
+      }
+    }
+  },
+  "mcp": {
+    "title": "¿Qué es MCP (Model Context Protocol)?",
+    "subtitle": "MCP permite que los modelos de IA interactúen con tus herramientas y datos, con tu permiso explícito.",
+    "diagram": {
+      "ai_model": "Modelo de IA",
+      "mcp_tools": "Herramientas MCP",
+      "your_data": "Tus Datos"
+    },
+    "examples": {
+      "title": "Ejemplos de lo que MCP puede hacer:",
+      "read_files": "Leer archivos de tu computadora",
+      "web_search": "Buscar información actual en la web",
+      "execute_commands": "Ejecutar comandos (con tu permiso)"
+    },
+    "control": {
+      "title": "Siempre tienes el control:",
+      "consent": "Consentimiento de un clic para cada herramienta",
+      "audit_trail": "Registro completo de auditoría de acciones",
+      "sandboxed": "Ejecución aislada para seguridad"
+    },
+    "footer": "Krnl fue construido para hacer MCP accesible y transparente."
+  },
+  "provider": {
+    "title": "Elige Tu Proveedor de IA",
+    "subtitle": "Selecciona un proveedor para acceder a modelos de IA. Puedes añadir más tarde en Configuración.",
+    "label": "Proveedor",
+    "placeholder": "Selecciona un proveedor",
+    "api_key": "Clave de API",
+    "optional_recommended": "(opcional pero recomendado)",
+    "optional": "Opcional",
+    "enter_api_key": "Ingresa tu clave de API",
+    "get_api_key": "Obtén tu clave de API",
+    "endpoint": "Endpoint",
+    "endpoint_description": "Endpoint predeterminado de Ollama. Asegúrate de que tu servidor local esté ejecutándose.",
+    "base_url_optional": "URL Base (opcional)",
+    "test_connection": "Probar Conexión",
+    "testing_connection": "Probando Conexión...",
+    "connection_verified": "Conexión Verificada",
+    "validation_success": "¡Clave de API validada exitosamente! Puedes proceder al siguiente paso.",
+    "select_to_continue": "Selecciona un proveedor para continuar",
+    "select_model": "Selecciona un Modelo",
+    "select_model_placeholder": "Elige un modelo",
+    "search_models": "Buscar modelos...",
+    "no_models_found": "No se encontraron modelos",
+    "select_model_description": "Elige un modelo para usar como predeterminado. Podrás añadir más o cambiarlo después.",
+    "context_length": "Contexto: {{length}} tokens",
+    "pricing": "Entrada: ${{input}} / Salida: ${{output}} por 1M tokens",
+    "can_change_later": "Puedes cambiar esto en cualquier momento",
+    "advanced": "Avanzado",
+    "oauth": {
+      "sign_in": "Inicia sesión con OpenRouter",
+      "waiting": "Esperando autorización...",
+      "connect_message": "Conecta tu cuenta de forma segura con un click"
+    },
+    "anthropic_oauth": {
+      "auth_method": "Método de Autenticación",
+      "api_key_tab": "Clave de API",
+      "claude_tab": "Claude Max/Pro",
+      "connect_description": "Conecta tu suscripción de Claude Max o Claude Pro para usarlo sin una clave de API.",
+      "connect_button": "Conectar Suscripción de Claude",
+      "paste_code": "Pega el código de autorización o URL del navegador",
+      "paste_placeholder": "Pega código, URL o query string...",
+      "connect": "Conectar",
+      "connected": "Conectado",
+      "token_expired": "(token expirado)",
+      "disconnect": "Desconectar"
+    }
+  },
+  "modeSelection": {
+    "title": "¿Cómo quieres usar Krnl?",
+    "subtitle": "Elige cómo quieres acceder a los modelos de IA",
+    "recommended": "Recomendado",
+    "platformDescription": "Inicia sesión con tu cuenta de Krnl. Accede a todos los modelos incluidos en tu plan sin necesidad de claves de API.",
+    "connected": "Conectado",
+    "continue": "Continuar",
+    "connecting": "Conectando...",
+    "signIn": "Iniciar sesión con Krnl",
+    "standalone": "Usar tus propias claves de API",
+    "standaloneDescription": "Configura proveedores como OpenRouter, OpenAI, Anthropic y más con tus propias claves de API.",
+    "configureKeys": "Configurar claves de API"
+  },
+  "directory": {
+    "title": "Ubicación de Tus Datos",
+    "subtitle": "Todos los datos de Krnl se almacenan localmente en tu directorio personal",
+    "files": {
+      "user_profile": "Tu perfil y configuración",
+      "ui_preferences": "Preferencias de UI",
+      "chat_history": "Historial de chat y conversaciones",
+      "mcp_servers": "Configuraciones de servidores MCP"
+    },
+    "why_title": "¿Por qué esta ubicación?",
+    "reasons": {
+      "easy_access": "Fácil de encontrar y acceder",
+      "simple_backup": "Simple de respaldar",
+      "portable": "Portable entre instalaciones"
+    },
+    "privacy_guarantee": "<strong>Garantía de privacidad:</strong> Sin sincronización en la nube, sin telemetría. Todo permanece en tu dispositivo.",
+    "open_button": "Abrir Directorio",
+    "tip": "Consejo: Marca esta carpeta como favorita para acceder fácilmente a tus datos"
+  },
+  "completion": {
+    "title": "¡Listo para Comenzar!",
+    "subtitle": "Has configurado exitosamente Krnl con",
+    "whats_next": "¿Qué sigue?",
+    "steps": {
+      "select_models": "Selecciona modelos de tu proveedor (hemos preseleccionado los más populares)",
+      "start_chatting": "Comienza a chatear con IA",
+      "explore_mcp": "Explora las herramientas MCP en el menú de Herramientas",
+      "customize_settings": "Personaliza la configuración a tu preferencia",
+      "start_chatting_platform": "Comienza a chatear con los modelos disponibles en tu plan"
+    },
+    "tips": {
+      "switch_providers": {
+        "title": "Cambia de proveedor en cualquier momento",
+        "location": "en Configuración → Modelos"
+      },
+      "add_providers": {
+        "title": "Añade más proveedores",
+        "description": "para acceder a diferentes modelos"
+      }
+    },
+    "platform_connected": "Estás conectado a <strong>Krnl Platform</strong>",
+    "manage_account_title": "Gestiona tu cuenta",
+    "manage_account_description": "Consulta tus modelos y detalles de plan en la página de Cuenta",
+    "ready_message": "¿Listo para experimentar la IA, a tu manera?"
+  },
+  "steps": {
+    "step": "Paso {{current}} de {{total}}"
+  },
+  "navigation": {
+    "start_using_levante": "Comenzar a usar Krnl"
+  }
+}

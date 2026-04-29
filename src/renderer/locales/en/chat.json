@@ -1,0 +1,291 @@
+{
+  "title": "Chat",
+  "manage_balance": "Manage balance",
+  "sign_in_again": "Sign in again",
+  "input": {
+    "placeholder": "Type a message...",
+    "send": "Send",
+    "stop": "Stop"
+  },
+  "model_selector": {
+    "label": "Select model...",
+    "no_models": "No models available",
+    "configure": "Configure models in Models page",
+    "loading": "Loading...",
+    "search_placeholder": "Search models...",
+    "no_models_found": "No models found.",
+    "required_title": "Select a model",
+    "required_description": "Choose a model before sending your message",
+    "load_error": "Failed to load models",
+    "retry": "Retry",
+    "context": "{{count}} context",
+    "context_k": "{{count}}k context",
+    "private_badge": "Private"
+  },
+  "message": {
+    "user": "You",
+    "assistant": "Assistant",
+    "streaming": "Thinking...",
+    "error": "Failed to send message"
+  },
+  "empty_state": {
+    "title": "Start a conversation",
+    "description": "Select a model and start chatting"
+  },
+  "welcome": {
+    "greeting": "How's your day going, {{userName}}?",
+    "greeting_default": "How's your day going?",
+    "default_user_name": "User"
+  },
+  "mode_tabs": {
+    "chat": "Chat",
+    "cowork": "Cowork"
+  },
+  "actions": {
+    "copy": "Copy",
+    "regenerate": "Regenerate",
+    "edit": "Edit"
+  },
+  "chat_list": {
+    "new_chat": "New Chat",
+    "feedback": "Feedback",
+    "search_placeholder": "Search chats...",
+    "loading": "Loading chats...",
+    "no_chats": "No chats yet",
+    "no_results": "No chats found",
+    "project_history": "{{projectName}}",
+    "rename_chat": "Rename chat",
+    "delete_chat": "Delete chat",
+    "projects_section": "Projects",
+    "conversations_section": "Conversations",
+    "new_project": "New Project",
+    "new_conversation_in_project": "New conversation",
+    "edit_project": "Edit",
+    "delete_project": "Delete",
+    "exit_project": "All chats",
+    "project_modal": {
+      "title_create": "New Project",
+      "title_edit": "Edit Project",
+      "name_label": "Name",
+      "name_placeholder": "My project...",
+      "cwd_label": "Working directory (CWD)",
+      "cwd_placeholder": "Select a directory...",
+      "cwd_auto_preview": "~/krnl/projects/...",
+      "cwd_use_custom": "Use another folder",
+      "cwd_use_auto": "Use auto-generated folder",
+      "description_label": "Description / Instructions",
+      "description_placeholder": "Context that will be injected into the system prompt...",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "delete_project_confirm": {
+      "title": "Delete project",
+      "description": "Deleting \"{{name}}\" will permanently delete its {{count}} conversations and all their history. This action cannot be undone.",
+      "description_auto_cwd": "Deleting \"{{name}}\" will permanently delete its {{count}} conversations, all their history, and the auto-created project folder ({{cwd}}). This action cannot be undone.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    },
+    "groups": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "this_week": "This Week",
+      "this_month": "This Month",
+      "older": "Older"
+    },
+    "file_browser": {
+      "tab_chats": "Chats",
+      "tab_files": "Files",
+      "search_files_placeholder": "Search files...",
+      "show_hidden": "Show hidden files",
+      "hide_hidden": "Hide hidden files",
+      "refresh": "Refresh",
+      "add_files": "Add files",
+      "empty_directory": "Empty directory",
+      "read_dir_error": "Failed to read directory",
+      "searching": "Searching...",
+      "no_search_results": "No files found"
+    }
+  },
+  "project_page": {
+    "new_chat_placeholder": "New chat in {{name}}",
+    "select_model": "Select a model",
+    "chats_tab": "Chats",
+    "loading": "Loading...",
+    "no_conversations": "No conversations yet. Start a new one!",
+    "untitled": "Untitled",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "models_error": "Failed to load models",
+    "retry": "Retry"
+  },
+  "tools_menu": {
+    "button_label": "Settings",
+    "title": "Search & tools",
+    "search_placeholder": "Search menu",
+    "no_results": "No tools found",
+    "tool_selection": "Select tools to use",
+    "no_servers": "No MCP servers configured",
+    "disabled": "disabled",
+    "select_all": "Select all",
+    "loading_tools": "Loading tools...",
+    "no_tools": "No tools available",
+    "web_search": {
+      "label": "Web search",
+      "keywords": ["web", "search", "internet", "búsqueda"]
+    },
+    "mcp_tools": {
+      "label": "Tools (MCP)",
+      "keywords": ["tools", "herramientas", "mcp"]
+    },
+    "cowork": {
+      "label": "Cowork",
+      "active": "active",
+      "tooltip": "Cowork mode enabled - AI can execute code tools",
+      "no_directory": "Click to select working directory",
+      "source_global": "global",
+      "source_project": "project",
+      "source_session": "session",
+      "source_none": "none",
+      "use_inherited": "Use inherited CWD",
+      "select_directory_title": "Select Working Directory",
+      "select_button": "Select",
+      "click_to_select": "Click to select directory",
+      "select_directory_hint": "Select a directory for coding tools",
+      "missing_directory_warning": "Cowork is enabled but no working directory is selected. Coding tools are disabled."
+    },
+    "skills": {
+      "label": "Skills",
+      "show_in_chat": "Show skills in chat",
+      "panel_title": "Skills",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "empty_enabled": "No enabled skills",
+      "empty_disabled": "No disabled skills",
+      "scope_global": "global",
+      "scope_project": "project",
+      "requires_cowork": "Skills are only available in Cowork mode",
+      "requires_cowork_directory": "Skills require a working directory in Cowork mode",
+      "default_skill_tooltip": "This is a built-in skill and cannot be removed. You can disable it if you don't want it in a chat.",
+      "custom_import": {
+        "button": "Add Custom",
+        "title": "Import Custom Skill",
+        "description": "Import a skill from a .zip or .skill file containing a SKILL.md manifest.",
+        "drop_zone": "Drag & drop a .zip or .skill file here, or click to browse",
+        "browse": "Browse Files",
+        "scope_label": "Install scope",
+        "scope_global_desc": "Available in all chats",
+        "install_button": "Install Skill",
+        "success": "Skill \"{{name}}\" installed successfully",
+        "error": "Failed to install skill: {{message}}",
+        "invalid_file_type": "Only .zip and .skill files are accepted",
+        "missing_path": "Could not read the local file path for the dropped file"
+      }
+    },
+    "enabled": "Enabled",
+    "no_enabled_servers": "No enabled servers",
+    "disabled_servers_info": "Toggle to enable",
+    "no_disabled_servers": "No disabled servers"
+  },
+  "present_files": {
+    "install_skill": "Copy to your skills",
+    "open": "Open",
+    "show_in_folder": "Show in folder",
+    "missing": "File no longer exists"
+  },
+  "paid_model_chat_warning": {
+    "title": "Paid Model Notice",
+    "description": "This model consumes OpenRouter tokens. You don't need to add credits to try it, but it will still deduct credits (OpenRouter has trial credits that allow you to go approximately -$1)",
+    "cancel": "Cancel",
+    "continue": "Continue"
+  },
+  "add_context": {
+    "button_title": "Add context",
+    "add_from": "Add from {{server}}",
+    "upload_file": "Upload a file",
+    "loading": "Loading...",
+    "no_resources": "No resources available",
+    "prompts": "Prompts",
+    "resources": "Resources",
+    "search_mcp": "Search MCP...",
+    "no_results": "No matching servers"
+  },
+  "prompt_modal": {
+    "title": "Enter prompt inputs",
+    "no_arguments": "This prompt has no arguments",
+    "cancel": "Cancel",
+    "add": "Add prompt"
+  },
+  "preview_modal": {
+    "loading": "Loading...",
+    "error": "Error",
+    "loading_content": "Loading content...",
+    "error_loading": "Failed to load content",
+    "no_content": "No content available"
+  },
+  "tool_approval": {
+    "show_parameters": "Show parameters",
+    "hide_parameters": "Hide parameters",
+    "deny": "Deny",
+    "approve": "Approve",
+    "approve_for_session": "Approve for session"
+  },
+  "tool_approval_warning": {
+    "title": "Auto-execution enabled",
+    "description": "Tools will run automatically without approval for this provider ({{provider}})"
+  },
+  "file_mentions": {
+    "autocomplete_placeholder": "Type to search files...",
+    "no_results": "No files found",
+    "drop_to_reference": "Drop file to reference",
+    "max_mentions_reached": "Maximum {{count}} file mentions per message"
+  },
+  "todo_panel": {
+    "title": "Tasks",
+    "pending": "{{count}} pending",
+    "completed_ratio": "{{completed}}/{{total}}",
+    "in_progress": "{{count}} in progress"
+  },
+  "background_tasks": {
+    "title": "Background Tasks",
+    "running_count": "{{count}} running",
+    "refresh": "Refresh",
+    "cleanup": "Cleanup completed tasks",
+    "no_tasks": "No background tasks",
+    "no_tasks_hint": "Tasks started with run_in_background will appear here",
+    "task_id": "ID",
+    "pid": "PID",
+    "started": "Started",
+    "exit_code": "Exit",
+    "output": "Output",
+    "hide_output": "Hide",
+    "kill": "Kill",
+    "total": "Total",
+    "completed": "Completed",
+    "failed": "Failed",
+    "killed": "Killed",
+    "error_prefix": "Task error",
+    "status": {
+      "running": "running",
+      "completed": "completed",
+      "failed": "failed",
+      "killed": "killed"
+    }
+  },
+  "context_usage": {
+    "compact": "Compact",
+    "compacting": "Compacting...",
+    "tokens": "tokens",
+    "tokens_used": "Tokens used",
+    "precision": "Precision",
+    "precision_real": "Real",
+    "precision_estimated": "Estimated",
+    "tokens_available": "Tokens available",
+    "used_ratio": "Used/Available",
+    "tokens_remaining": "Tokens remaining",
+    "context_unknown": "Context window unknown for this model/provider",
+    "compact_success": "Conversation compacted",
+    "compact_success_degraded": "Conversation compacted (reduced mode, some details may have been summarized)",
+    "compact_error": "Could not compact",
+    "compact_error_context_too_long": "Could not compact: the conversation still exceeds the model limit after all reduction stages. Consider starting a new session."
+  }
+}

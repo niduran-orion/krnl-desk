@@ -1,0 +1,270 @@
+{
+  "title": "Settings",
+  "sections": {
+    "personalization": "Personalization",
+    "appearance": "Appearance",
+    "security": "Security",
+    "privacy": "Privacy & Analytics",
+    "ai_configuration": "AI Configuration",
+    "reasoning_configuration": "Reasoning Configuration",
+    "mcp_configuration": "MCP Configuration"
+  },
+  "privacy": {
+    "your_id": "Your anonymous ID"
+  },
+  "language": {
+    "label": "Language",
+    "description": "Choose your preferred language",
+    "requires_restart": "Requires app restart",
+    "options": {
+      "en": "English",
+      "es": "Español"
+    }
+  },
+  "theme": {
+    "label": "Theme",
+    "description": "Choose how the app looks, or sync with your system settings",
+    "options": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "saved": "Theme saved successfully"
+  },
+  "timezone": {
+    "label": "Timezone",
+    "description": "Set the timezone for logs and timestamps. 'Auto' uses your system timezone."
+  },
+  "personalization": {
+    "enable_customization": {
+      "label": "Enable customization",
+      "description": "Customize how AI responds to you"
+    },
+    "personality": {
+      "label": "AI Personality",
+      "description": "Set the style and tone AI uses when responding",
+      "options": {
+        "default": {
+          "label": "Default",
+          "description": "Cheerful and adaptive"
+        },
+        "cynic": {
+          "label": "Cynic",
+          "description": "Critical and sarcastic"
+        },
+        "robot": {
+          "label": "Robot",
+          "description": "Efficient and blunt"
+        },
+        "listener": {
+          "label": "Listener",
+          "description": "Thoughtful and supportive"
+        },
+        "nerd": {
+          "label": "Nerd",
+          "description": "Exploratory and enthusiastic"
+        }
+      },
+      "placeholder": "Select personality"
+    },
+    "custom_instructions": {
+      "label": "Custom instructions",
+      "placeholder": "Additional behavior, style, and tone preferences",
+      "description": "Provide additional context about how you want the AI to behave"
+    },
+    "about_you": {
+      "title": "About you",
+      "nickname": {
+        "label": "Nickname",
+        "placeholder": "What should AI call you?"
+      },
+      "occupation": {
+        "label": "Occupation",
+        "placeholder": "e.g., Software Engineer"
+      },
+      "more": {
+        "label": "More about you",
+        "placeholder": "Share additional context about yourself that might help AI provide better responses"
+      }
+    },
+    "save_button": "Save Personalization",
+    "saving": "Saving...",
+    "saved": "Saved successfully"
+  },
+  "security": {
+    "encrypt_api_keys": {
+      "label": "Encrypt API Keys",
+      "description": "Store API keys encrypted using your system's secure storage (Keychain, DPAPI, or libsecret). When enabled, you may be prompted for your system password.",
+      "warning": "When enabling encryption, you may be prompted for your system password to secure the API keys."
+    },
+    "save_button": "Save Security Settings"
+  },
+  "ai_config": {
+    "title": "Multi-Step Tool Execution Limits",
+    "description": "Configure how many steps the AI can take when using tools. The actual step count is calculated dynamically based on the number of available tools.",
+    "base_steps": {
+      "label": "Base Steps",
+      "description": "Minimum steps allowed (default: 5)"
+    },
+    "max_steps": {
+      "label": "Maximum Steps",
+      "description": "Maximum steps allowed (default: 20)"
+    },
+    "save_button": "Save Configuration",
+    "how_it_works": {
+      "title": "How it works:",
+      "formula": "Formula: Base Steps + (Number of Tools ÷ 5) × 2",
+      "example": "With 24 tools: {{baseSteps}} + (24 ÷ 5) × 2 = {{result}} steps",
+      "note": "Prevents infinite loops while allowing complex operations"
+    },
+    "mermaid_validation": {
+      "label": "Mermaid Diagram Generation",
+      "description": "Enable AI to generate and validate Mermaid diagrams"
+    },
+    "mcp_discovery": {
+      "label": "MCP Server Discovery",
+      "description": "Allow AI to suggest and recommend MCP servers from the shop when you need additional capabilities"
+    }
+  },
+  "developer_mode": {
+    "title": "Developer Mode",
+    "label": "Advanced Runtime Controls",
+    "recommended": "Automatic (Recommended)",
+    "simple_desc": "Runtimes install automatically in the background. Perfect for getting started.",
+    "advanced_desc": "Full control over runtime installation and configuration. Shows technical details and confirmation dialogs.",
+    "warning": "Advanced mode shows technical terminology and requires manual confirmations for runtime installations."
+  },
+  "runtimes": {
+    "title": "Runtime Management",
+    "description": "Manage Node.js and Python runtimes for MCP servers. Only visible in Developer Mode.",
+    "note": "This section is only available when Developer Mode is enabled.",
+    "auto_manage": "Krnl automatically manages these runtimes.",
+    "preference": {
+      "title": "Runtime Priority",
+      "levante": "Prefer Krnl Runtimes",
+      "levante_desc": "Downloads and manages runtimes in ~/krnl/. Enables tracking and automatic cleanup.",
+      "system": "Prefer System Runtimes",
+      "system_desc": "Uses system Node/Python when available. Not tracked or managed by Krnl.",
+      "recommended": "Recommended"
+    },
+    "buttons": {
+      "install_node": "Install Node",
+      "install_python": "Install Python",
+      "refresh": "Refresh",
+      "cleanup": "Cleanup Unused"
+    },
+    "empty_state": "No runtimes installed yet. They will be installed automatically when needed.",
+    "source": "Source",
+    "used_by": "Used by",
+    "servers_count": "server",
+    "servers_count_plural": "servers"
+  },
+  "reasoning_config": {
+    "mode": {
+      "label": "Reasoning Mode",
+      "options": {
+        "adaptive": "Adaptive (Recommended)",
+        "always": "Always Enabled",
+        "prompt_based": "Prompt-based Only",
+        "disabled": "Disabled"
+      },
+      "descriptions": {
+        "adaptive": "Let the model decide when to use reasoning based on task complexity. Works with prompts like 'think step by step'.",
+        "always": "Always request reasoning output from models that support it. Configure effort level below.",
+        "prompt-based": "Only trigger reasoning through prompts. No API parameters sent.",
+        "disabled": "Never use reasoning features. Saves tokens for simple tasks."
+      }
+    },
+    "effort": {
+      "label": "Reasoning Effort",
+      "description": "How much reasoning budget to allocate. Higher effort = more thorough reasoning but slower and more expensive.",
+      "options": {
+        "minimal": "Minimal (~10% of tokens)",
+        "low": "Low (~20% of tokens)",
+        "medium": "Medium (~50% of tokens)",
+        "high": "High (~80% of tokens)",
+        "xhigh": "Extra High (~95% of tokens)"
+      }
+    },
+    "max_tokens": {
+      "label": "Max Reasoning Tokens",
+      "placeholder": "Uses effort level if not set",
+      "description": "Override effort with specific token count (1024-32000). Setting this clears the effort level."
+    },
+    "exclude": {
+      "label": "Hide Reasoning",
+      "description": "Model uses reasoning internally but doesn't include it in the response. Useful for cleaner output."
+    },
+    "advanced_options": "Advanced Options",
+    "save_button": "Save Configuration",
+    "saving": "Saving...",
+    "saved": "Saved successfully",
+    "info_box": {
+      "title": "About Reasoning Models",
+      "points": {
+        "adaptive": "Adaptive mode is recommended - models like GPT-5 automatically reason when needed",
+        "prompt_triggers": "Use 'think step by step' or 'analyze carefully' to trigger reasoning",
+        "openrouter_unified": "OpenRouter normalizes reasoning across all providers automatically",
+        "direct_providers": "Direct provider APIs (OpenAI, Google, Anthropic) use their native reasoning params"
+      }
+    }
+  },
+  "mcp_config": {
+    "sdk": {
+      "label": "MCP SDK",
+      "description": "mcp-use: Modern framework with Code Mode support for 40-60% token reduction. Official SDK: Direct protocol implementation.",
+      "options": {
+        "mcp-use": "mcp-use (Recommended)",
+        "official-sdk": "Official SDK"
+      }
+    },
+    "code_mode": {
+      "label": "Code Mode",
+      "description": "Allow AI to write JavaScript to orchestrate multiple MCP tools efficiently"
+    },
+    "executor": {
+      "label": "Executor",
+      "vm_description": "Local VM executor with basic isolation. Suitable for most use cases.",
+      "e2b_description": "Cloud-based E2B sandbox with full isolation. Requires API key.",
+      "options": {
+        "vm": "VM (Local)",
+        "e2b": "E2B (Cloud Sandbox)"
+      }
+    },
+    "advanced_options": "Advanced Options",
+    "vm_timeout": {
+      "label": "VM Timeout (ms)",
+      "description": "Maximum execution time (default: 30000ms)"
+    },
+    "vm_memory": {
+      "label": "VM Memory Limit (MB)",
+      "description": "Memory limit in MB (default: 128MB)"
+    },
+    "e2b_api_key": {
+      "label": "E2B API Key",
+      "placeholder": "Enter E2B API key",
+      "description": "Required for E2B executor. Get your API key from",
+      "link_text": "e2b.dev"
+    },
+    "save_button": "Save Configuration",
+    "saving": "Saving...",
+    "saved": "Saved successfully",
+    "info_box": {
+      "title": "About Code Mode",
+      "points": {
+        "orchestration": "Code Mode allows the AI to write JavaScript code to orchestrate multiple MCP tool calls efficiently",
+        "token_reduction": "This can reduce token usage by 40-60% for complex multi-tool workflows",
+        "vm_executor": "VM executor runs code locally with basic sandboxing (recommended for most users)",
+        "e2b_executor": "E2B executor provides full cloud-based isolation with better security (requires paid API key)",
+        "apply_note": "Changes apply to new MCP server connections"
+      }
+    }
+  },
+  "mcp_tools": {
+    "select_all": "Select all",
+    "loading": "Loading tools...",
+    "no_tools": "No tools available",
+    "warning": "You have {{count}} tools enabled. Consider disabling unused tools for better performance (recommended: <40).",
+    "over_limit": "You have {{count}} tools enabled. This exceeds the recommended limit of 80 and may significantly impact performance."
+  }
+}

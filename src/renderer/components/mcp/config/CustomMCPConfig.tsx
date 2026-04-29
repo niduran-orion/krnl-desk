@@ -1,0 +1,452 @@
+import { useState, useEffect } from 'react';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Loader2, AlertCircle } from 'lucide-react';
+import { useMCPStore } from '@/stores/mcpStore';
+import { MCPServerConfig, MCPTool } from '@/types/mcp';
+import { MCPServerPreview } from './mcp-server-preview';
+import { RuntimeChoiceDialog, RuntimeErrorType } from '@/components/runtime/RuntimeChoiceDialog';
+import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
+
+interface CustomMCPConfigProps {
+  serverId: string | null;
+  onClose: () => void;
+  initialConfig?: Partial<MCPServerConfig>;
+  onConfigChange?: (config: any | null) => void;
+}
+
+export function CustomMCPConfig({ serverId, onClose, initialConfig, onConfigChange }: CustomMCPConfigProps) {
+  const { t } = useTranslation('mcp');
+  const { getServerById, getRegistryEntryById, updateServer, addServer, connectionStatus } = useMCPStore();
+
+  const [jsonText, setJsonText] = useState('');
+  const [jsonError, setJsonError] = useState<string | null>(null);
+  const [isTestingConnection, setIsTestingConnection] = useState(false);
+  const [testResult, setTestResult] = useState<{ success: boolean; message: string } | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [tools, setTools] = useState<MCPTool[]>([]);
+  const [isLoadingTools, setIsLoadingTools] = useState(false);
+  const [hasUserEdits, setHasUserEdits] = useState(false);
+
+  const [runtimeDialogState, setRuntimeDialogState] = useState<{
+    isOpen: boolean;
+    errorType: RuntimeErrorType | null;
+    serverName: string;
+    testConfig: MCPServerConfig | null;
+    metadata: {
+      systemPath?: string;
+      runtimeType?: 'node' | 'python';
+      runtimeVersion?: string;
+    };
+  }>({
+    isOpen: false,
+    errorType: null,
+    serverName: '',
+    testConfig: null,
+    metadata: {},
+  });
+
+  const isCustomNewServer = serverId === 'new-custom-server';
+  const server = serverId && !isCustomNewServer ? getServerById(serverId) : null;
+  const registryEntry = serverId && !isCustomNewServer ? getRegistryEntryById(serverId) : null;
+  const isNewServer = !server;
+
+  // Load initial JSON configuration
+  useEffect(() => {
+    if (serverId) {
+      setHasUserEdits(false);
+
+      // If initialConfig provided (from Automatic mode), use it
+      if (initialConfig) {
+        setJsonText(JSON.stringify(initialConfig, null, 2));
+        return;
+      }
+
+      // Otherwise load from server/registry as before
+      if (isCustomNewServer) {
+        setJsonText(JSON.stringify({
+          name: '',
+          type: 'stdio',
+          command: 'npx',
+          args: [],
+          env: {}
+        }, null, 2));
+      } else if (server) {
+        // Normalize url → baseUrl for compatibility
+        const baseUrl = server.baseUrl || (server as any).url;
+
+        const config = {
+          type: server.transport,
+          command: server.command,
+          args: server.args || [],
+          env: server.env || {},
+          ...(baseUrl && { baseUrl }),
+          ...(server.headers && { headers: server.headers })
+        };
+        setJsonText(JSON.stringify(config, null, 2));
+      } else if (registryEntry?.configuration?.template) {
+        setJsonText(JSON.stringify(registryEntry.configuration.template, null, 2));
+      } else {
+        setJsonText(JSON.stringify({
+          type: 'stdio',
+          command: '',
+          args: [],
+          env: {}
+        }, null, 2));
+      }
+
+      setJsonError(null);
+    }
+  }, [serverId, server, registryEntry, isCustomNewServer, initialConfig]);
+
+  // Sync tools with global connection status
+  useEffect(() => {
+    if (serverId && !isCustomNewServer && !hasUserEdits) {
+      if (connectionStatus[serverId] === 'connected') {
+        loadToolsFromConnectedServer(serverId);
+      } else {
+        setTestResult(null);
+        setTools([]);
+      }
+    }
+  }, [serverId, connectionStatus, isCustomNewServer, hasUserEdits]);
+
+  const loadToolsFromConnectedServer = async (serverId: string) => {
+    setIsLoadingTools(true);
+    try {
+      const result = await window.krnl.mcp.listTools(serverId);
+      if (result.success && result.data) {
+        setTestResult({ success: true, message: t('config.test.success') });
+        setTools(result.data);
+      } else {
+        setTestResult(null);
+        setTools([]);
+      }
+    } catch {
+      setTestResult(null);
+      setTools([]);
+    } finally {
+      setIsLoadingTools(false);
+    }
+  };
+
+  const validateJSON = (text: string): { valid: boolean; data?: any; error?: string } => {
+    try {
+      const parsed = JSON.parse(text);
+
+      if (isCustomNewServer && !parsed.name) {
+        return { valid: false, error: t('config.validation.missing_name') };
+      }
+
+      // Auto-detect transport type if not provided
+      let transportType = parsed.type || parsed.transport;
+
+      if (!transportType) {
+        // Auto-detect based on configuration
+        if (parsed.command) {
+          transportType = 'stdio';
+        } else if (parsed.url || parsed.baseUrl) {
+          transportType = 'http';
+        }
+      }
+
+      if (!transportType) {
+        return { valid: false, error: t('config.validation.missing_type') };
+      }
+
+      if (!['stdio', 'http', 'sse'].includes(transportType)) {
+        return { valid: false, error: t('config.validation.invalid_transport') };
+      }
+
+      if (transportType === 'stdio' && !parsed.command) {
+        return { valid: false, error: t('config.validation.missing_command') };
+      }
+
+      if ((transportType === 'http' || transportType === 'sse' || transportType === 'streamable-http') && !parsed.baseUrl && !parsed.url) {
+        return { valid: false, error: t('config.validation.missing_baseurl') };
+      }
+
+      return { valid: true, data: parsed };
+    } catch (error) {
+      return { valid: false, error: t('config.validation.invalid_json') };
+    }
+  };
+
+  const handleJSONChange = (text: string) => {
+    setJsonText(text);
+    setHasUserEdits(true);
+    const validation = validateJSON(text);
+    setJsonError(validation.error || null);
+  };
+
+  // Notify parent of config changes
+  useEffect(() => {
+    if (!onConfigChange) return;
+
+    const validation = validateJSON(jsonText);
+    if (validation.valid && validation.data) {
+      onConfigChange(validation.data);
+    } else {
+      onConfigChange(null);
+    }
+  }, [jsonText]); // Remove onConfigChange from dependencies
+
+  const handleTestConnection = async () => {
+    const validation = validateJSON(jsonText);
+    if (!validation.valid || !validation.data) {
+      setJsonError(validation.error || 'Invalid JSON');
+      return;
+    }
+
+    setIsTestingConnection(true);
+    setIsLoadingTools(true);
+    setTestResult(null);
+    setTools([]);
+
+    try {
+      const testConfig: MCPServerConfig = {
+        id: `test-${Date.now()}`,
+        name: registryEntry?.name || 'Test Server',
+        transport: validation.data.type,
+        command: validation.data.command,
+        args: validation.data.args || [],
+        env: validation.data.env || {},
+        baseUrl: validation.data.baseUrl,
+        headers: validation.data.headers
+      };
+
+      const result = await window.krnl.mcp.testConnection(testConfig);
+
+      // Handle runtime-specific errors
+      if (!result.success && ((result as any).errorCode === 'RUNTIME_CHOICE_REQUIRED' || (result as any).errorCode === 'RUNTIME_NOT_FOUND')) {
+        setIsTestingConnection(false);
+        setIsLoadingTools(false);
+        setRuntimeDialogState({
+          isOpen: true,
+          errorType: (result as any).errorCode,
+          serverName: testConfig.name || 'MCP Server',
+          testConfig,
+          metadata: (result as any).metadata || {},
+        });
+        return;
+      }
+
+      setTestResult({
+        success: result.success,
+        message: result.success
+          ? t('config.test.success_message')
+          : result.error || t('config.test.failed_message')
+      });
+
+      if (result.success && result.data) {
+        setTools(result.data);
+      }
+    } catch (error) {
+      setTestResult({
+        success: false,
+        message: t('config.test.error_message')
+      });
+    } finally {
+      setIsTestingConnection(false);
+      setIsLoadingTools(false);
+    }
+  };
+
+  const handleSave = async () => {
+    const validation = validateJSON(jsonText);
+    if (!validation.valid || !validation.data || !serverId) {
+      setJsonError(validation.error || 'Invalid JSON');
+      return;
+    }
+
+    setIsSaving(true);
+
+    try {
+      const serverConfig: MCPServerConfig = {
+        id: isCustomNewServer
+          ? `custom-${Date.now()}`
+          : serverId,
+        name: isCustomNewServer
+          ? (validation.data.name || `Custom Server ${Date.now()}`)
+          : (registryEntry?.name || serverId),
+        transport: validation.data.type,
+        command: validation.data.command,
+        args: validation.data.args || [],
+        env: validation.data.env || {},
+        baseUrl: validation.data.baseUrl,
+        headers: validation.data.headers
+      };
+
+      if (isNewServer || isCustomNewServer) {
+        await addServer(serverConfig);
+      } else {
+        await updateServer(serverId, {
+          name: serverConfig.name,
+          command: serverConfig.command,
+          args: serverConfig.args,
+          env: serverConfig.env,
+          transport: serverConfig.transport,
+          baseUrl: serverConfig.baseUrl,
+          headers: serverConfig.headers
+        });
+      }
+
+      onClose();
+    } catch (error) {
+      setJsonError(t('config.save_error'));
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleRuntimeUseSystem = async () => {
+    if (!runtimeDialogState.testConfig) return;
+
+    setIsTestingConnection(true);
+    setIsLoadingTools(true);
+
+    try {
+      const modifiedConfig = {
+        ...runtimeDialogState.testConfig,
+        runtime: {
+          ...runtimeDialogState.testConfig.runtime!,
+          source: 'system' as const
+        }
+      };
+
+      const result = await window.krnl.mcp.testConnection(modifiedConfig);
+
+      setTestResult({
+        success: result.success,
+        message: result.success
+          ? t('config.test.success_with_system_runtime')
+          : result.error || t('config.test.failed_message')
+      });
+
+      if (result.success && result.data) {
+        setTools(result.data);
+      }
+    } catch (error: any) {
+      setTestResult({
+        success: false,
+        message: error.message || t('config.test.error_message')
+      });
+    } finally {
+      setIsTestingConnection(false);
+      setIsLoadingTools(false);
+    }
+  };
+
+  const handleRuntimeInstallKrnl = async () => {
+    if (!runtimeDialogState.testConfig) return;
+
+    setIsTestingConnection(true);
+    setIsLoadingTools(true);
+
+    try {
+      const toastId = toast.loading(t('config.runtime.installing'));
+
+      const installResult = await window.krnl.mcp.installRuntime(
+        runtimeDialogState.metadata.runtimeType!,
+        runtimeDialogState.metadata.runtimeVersion!
+      );
+
+      if (!installResult.success) {
+        throw new Error(installResult.error || 'Failed to install runtime');
+      }
+
+      const result = await window.krnl.mcp.testConnection(runtimeDialogState.testConfig);
+
+      toast.success(t('config.runtime.installed'), { id: toastId });
+
+      setTestResult({
+        success: result.success,
+        message: result.success
+          ? t('config.test.success_with_new_runtime')
+          : result.error || t('config.test.failed_message')
+      });
+
+      if (result.success && result.data) {
+        setTools(result.data);
+      }
+    } catch (error: any) {
+      toast.error(`${t('config.runtime.install_failed')}: ${error.message}`);
+      setTestResult({
+        success: false,
+        message: error.message || t('config.test.error_message')
+      });
+    } finally {
+      setIsTestingConnection(false);
+      setIsLoadingTools(false);
+    }
+  };
+
+  const validation = validateJSON(jsonText);
+  const serverName = isCustomNewServer
+    ? (validation.valid && validation.data?.name ? validation.data.name : t('config.new_server_name'))
+    : (registryEntry?.name || serverId || 'MCP Server');
+
+  return (
+    <div className="space-y-4">
+      {/* JSON Editor */}
+      <div className="space-y-4">
+        <div>
+          <label className="text-sm font-medium mb-2 block">
+            {t('config.json_label')}
+          </label>
+          <Textarea
+            value={jsonText}
+            onChange={(e) => handleJSONChange(e.target.value)}
+            className="font-mono text-sm min-h-[400px] resize-y"
+            placeholder={t('config.json_placeholder')}
+          />
+        </div>
+
+        {/* Validation Error */}
+        {jsonError && (
+          <Alert variant="destructive">
+            <AlertCircle className="h-4 w-4" />
+            <AlertDescription>{jsonError}</AlertDescription>
+          </Alert>
+        )}
+      </div>
+
+      {/* Actions */}
+      <div className="flex justify-end gap-2 pt-4 border-t">
+        <Button
+          variant="outline"
+          onClick={onClose}
+          disabled={isSaving}
+        >
+          {t('dialog.cancel')}
+        </Button>
+        <Button
+          onClick={handleSave}
+          disabled={!!jsonError || isTestingConnection || isSaving}
+        >
+          {isSaving ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin mr-2" />
+              {t('config.saving')}
+            </>
+          ) : (
+            t('config.save')
+          )}
+        </Button>
+      </div>
+
+      {/* Runtime Choice Dialog */}
+      <RuntimeChoiceDialog
+        open={runtimeDialogState.isOpen}
+        onClose={() => setRuntimeDialogState({ isOpen: false, errorType: null, serverName: '', testConfig: null, metadata: {} })}
+        errorType={runtimeDialogState.errorType!}
+        serverName={runtimeDialogState.serverName}
+        metadata={runtimeDialogState.metadata}
+        onUseSystem={handleRuntimeUseSystem}
+        onInstallKrnl={handleRuntimeInstallKrnl}
+      />
+    </div>
+  );
+}

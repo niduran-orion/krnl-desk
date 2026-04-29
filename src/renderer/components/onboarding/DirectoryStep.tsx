@@ -1,0 +1,175 @@
+import { useState, useEffect } from 'react';
+import { Button } from '@/components/ui/button';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Folder, Database, Settings, FileText, Info } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { AnalyticsInfoModal } from './AnalyticsInfoModal';
+
+interface DirectoryStepProps {
+  analyticsConsent: boolean | null;
+  onAnalyticsConsentChange: (consent: boolean) => void;
+}
+
+export function DirectoryStep({
+  analyticsConsent,
+  onAnalyticsConsentChange,
+}: DirectoryStepProps) {
+  const { t } = useTranslation('wizard');
+  const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
+  const [directoryPath, setDirectoryPath] = useState('');
+  const [directoryInfo, setDirectoryInfo] = useState<{
+    exists: boolean;
+    totalFiles: number;
+  } | null>(null);
+
+  useEffect(() => {
+    loadDirectoryInfo();
+  }, []);
+
+  const loadDirectoryInfo = async () => {
+    try {
+      const result = await window.krnl.profile.getDirectoryInfo();
+      if (result.success && result.data) {
+        setDirectoryPath(result.data.baseDir);
+        setDirectoryInfo({
+          exists: result.data.exists,
+          totalFiles: result.data.totalFiles,
+        });
+      }
+    } catch (error) {
+      console.error('Failed to load directory info:', error);
+    }
+  };
+
+  const handleOpenDirectory = async () => {
+    try {
+      await window.krnl.profile.openDirectory();
+    } catch (error) {
+      console.error('Failed to open directory:', error);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="text-center">
+        <h2 className="text-2xl font-bold tracking-tight">
+          {t('directory.title')}
+        </h2>
+        <p className="mt-2 text-muted-foreground">
+          {t('directory.subtitle')}
+        </p>
+      </div>
+
+      <div className="space-y-4">
+        <div className="rounded-lg border bg-muted/50 p-4">
+          <div className="flex items-center gap-2 mb-3">
+            <Folder className="h-5 w-5 text-primary" />
+            <code className="text-sm font-mono">{directoryPath || '~/krnl/'}</code>
+          </div>
+
+          <div className="space-y-2 ml-7">
+            <div className="flex items-start gap-2 text-sm">
+              <FileText className="h-4 w-4 mt-0.5 text-muted-foreground shrink-0" />
+              <div>
+                <span className="font-mono text-xs">user-profile.json</span>
+                <span className="text-muted-foreground"> - {t('directory.files.user_profile')}</span>
+              </div>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <Settings className="h-4 w-4 mt-0.5 text-muted-foreground shrink-0" />
+              <div>
+                <span className="font-mono text-xs">ui-preferences.json</span>
+                <span className="text-muted-foreground"> - {t('directory.files.ui_preferences')}</span>
+              </div>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <Database className="h-4 w-4 mt-0.5 text-muted-foreground shrink-0" />
+              <div>
+                <span className="font-mono text-xs">krnl.db</span>
+                <span className="text-muted-foreground"> - {t('directory.files.chat_history')}</span>
+              </div>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <Folder className="h-4 w-4 mt-0.5 text-muted-foreground shrink-0" />
+              <div>
+                <span className="font-mono text-xs">mcp-servers/</span>
+                <span className="text-muted-foreground"> - {t('directory.files.mcp_servers')}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <Alert>
+          <Info className="h-4 w-4" />
+          <AlertDescription dangerouslySetInnerHTML={{ __html: t('directory.privacy_guarantee') }} />
+        </Alert>
+
+        {/* Analytics Consent */}
+        <div className="space-y-3 pt-4 border-t">
+          <div className="flex items-center justify-center gap-2">
+            <p className="text-sm font-medium">
+              {t('welcome.analytics.checkbox_label')}
+            </p>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-5 w-5 shrink-0"
+              onClick={() => setShowAnalyticsModal(true)}
+              aria-label={t('welcome.analytics.info_button_aria')}
+            >
+              <Info className="h-4 w-4 text-muted-foreground" />
+            </Button>
+          </div>
+          <div className="flex items-center justify-center gap-3">
+            <Button
+              variant={analyticsConsent === true ? "default" : "outline"}
+              onClick={() => onAnalyticsConsentChange(true)}
+              className="min-w-[100px]"
+            >
+              {t('welcome.analytics.yes')}
+            </Button>
+            <Button
+              variant={analyticsConsent === false ? "default" : "outline"}
+              onClick={() => onAnalyticsConsentChange(false)}
+              className="min-w-[100px]"
+            >
+              {t('welcome.analytics.no')}
+            </Button>
+          </div>
+          {/* Description of selected option - space always reserved */}
+          <p className="text-center text-sm text-muted-foreground px-4 min-h-[40px] flex items-center justify-center">
+            {analyticsConsent !== null ? (
+              analyticsConsent
+                ? t('welcome.analytics.yes_description')
+                : t('welcome.analytics.no_description')
+            ) : (
+              '\u00A0' // Non-breaking space to reserve the height
+            )}
+          </p>
+        </div>
+
+        {directoryInfo && directoryInfo.exists && (
+          <div className="flex items-center justify-center pt-2">
+            <Button
+              variant="outline"
+              onClick={handleOpenDirectory}
+              className="gap-2"
+            >
+              <Folder className="h-4 w-4" />
+              {t('directory.open_button')}
+            </Button>
+          </div>
+        )}
+
+        <p className="text-center text-xs text-muted-foreground pt-2">
+          {t('directory.tip')}
+        </p>
+      </div>
+
+      <AnalyticsInfoModal
+        open={showAnalyticsModal}
+        onOpenChange={setShowAnalyticsModal}
+      />
+    </div>
+  );
+}

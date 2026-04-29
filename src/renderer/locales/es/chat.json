@@ -1,0 +1,291 @@
+{
+  "title": "Chat",
+  "manage_balance": "Gestionar saldo",
+  "sign_in_again": "Iniciar sesión de nuevo",
+  "input": {
+    "placeholder": "Escribe un mensaje...",
+    "send": "Enviar",
+    "stop": "Detener"
+  },
+  "model_selector": {
+    "label": "Seleccionar modelo...",
+    "no_models": "No hay modelos disponibles",
+    "configure": "Configurar modelos en la página de Modelos",
+    "loading": "Cargando...",
+    "search_placeholder": "Buscar modelos...",
+    "no_models_found": "No se encontraron modelos.",
+    "required_title": "Selecciona un modelo",
+    "required_description": "Elige un modelo antes de enviar tu mensaje",
+    "load_error": "Error al cargar modelos",
+    "retry": "Reintentar",
+    "context": "{{count}} contexto",
+    "context_k": "{{count}}k contexto",
+    "private_badge": "Privado"
+  },
+  "message": {
+    "user": "Tú",
+    "assistant": "Asistente",
+    "streaming": "Pensando...",
+    "error": "Error al enviar el mensaje"
+  },
+  "empty_state": {
+    "title": "Iniciar una conversación",
+    "description": "Selecciona un modelo y comienza a chatear"
+  },
+  "welcome": {
+    "greeting": "¿Qué tal tu día, {{userName}}?",
+    "greeting_default": "¿Qué tal tu día?",
+    "default_user_name": "Usuario"
+  },
+  "mode_tabs": {
+    "chat": "Chat",
+    "cowork": "Cowork"
+  },
+  "actions": {
+    "copy": "Copiar",
+    "regenerate": "Regenerar",
+    "edit": "Editar"
+  },
+  "chat_list": {
+    "new_chat": "Nuevo Chat",
+    "feedback": "Feedback",
+    "search_placeholder": "Buscar chats...",
+    "loading": "Cargando chats...",
+    "no_chats": "Aún no hay chats",
+    "no_results": "No se encontraron chats",
+    "project_history": "{{projectName}}",
+    "rename_chat": "Renombrar chat",
+    "delete_chat": "Eliminar chat",
+    "projects_section": "Proyectos",
+    "conversations_section": "Conversaciones",
+    "new_project": "Nuevo Proyecto",
+    "new_conversation_in_project": "Nueva conversación",
+    "edit_project": "Editar",
+    "delete_project": "Eliminar",
+    "exit_project": "Todos los chats",
+    "project_modal": {
+      "title_create": "Nuevo Proyecto",
+      "title_edit": "Editar Proyecto",
+      "name_label": "Nombre",
+      "name_placeholder": "Mi proyecto...",
+      "cwd_label": "Directorio de trabajo (CWD)",
+      "cwd_placeholder": "Seleccionar un directorio...",
+      "cwd_auto_preview": "~/krnl/projects/...",
+      "cwd_use_custom": "Utilizar otra carpeta",
+      "cwd_use_auto": "Usar carpeta auto-generada",
+      "description_label": "Descripción / Instrucciones",
+      "description_placeholder": "Contexto que se inyectará en el system prompt...",
+      "save": "Guardar",
+      "cancel": "Cancelar"
+    },
+    "delete_project_confirm": {
+      "title": "Eliminar proyecto",
+      "description": "Eliminar \"{{name}}\" eliminará permanentemente sus {{count}} conversaciones y todo su historial. Esta acción no se puede deshacer.",
+      "description_auto_cwd": "Eliminar \"{{name}}\" eliminará permanentemente sus {{count}} conversaciones, todo su historial y la carpeta auto-creada del proyecto ({{cwd}}). Esta acción no se puede deshacer.",
+      "confirm": "Eliminar",
+      "cancel": "Cancelar"
+    },
+    "groups": {
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "this_week": "Esta Semana",
+      "this_month": "Este Mes",
+      "older": "Más Antiguos"
+    },
+    "file_browser": {
+      "tab_chats": "Chats",
+      "tab_files": "Archivos",
+      "search_files_placeholder": "Buscar archivos...",
+      "show_hidden": "Mostrar archivos ocultos",
+      "hide_hidden": "Ocultar archivos ocultos",
+      "refresh": "Actualizar",
+      "add_files": "Añadir archivos",
+      "empty_directory": "Directorio vacío",
+      "read_dir_error": "No se pudo leer el directorio",
+      "searching": "Buscando...",
+      "no_search_results": "No se encontraron archivos"
+    }
+  },
+  "project_page": {
+    "new_chat_placeholder": "Nuevo chat en {{name}}",
+    "select_model": "Selecciona un modelo",
+    "chats_tab": "Chats",
+    "loading": "Cargando...",
+    "no_conversations": "No hay conversaciones aún. ¡Empieza una nueva!",
+    "untitled": "Sin título",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "models_error": "Error al cargar modelos",
+    "retry": "Reintentar"
+  },
+  "tools_menu": {
+    "button_label": "Configuración",
+    "title": "Búsqueda y herramientas",
+    "search_placeholder": "Buscar en el menú",
+    "no_results": "No se encontraron herramientas",
+    "tool_selection": "Selecciona herramientas a usar",
+    "no_servers": "No hay servidores MCP configurados",
+    "disabled": "deshabilitado",
+    "select_all": "Seleccionar todo",
+    "loading_tools": "Cargando herramientas...",
+    "no_tools": "No hay herramientas disponibles",
+    "web_search": {
+      "label": "Búsqueda web",
+      "keywords": ["web", "búsqueda", "search", "internet"]
+    },
+    "mcp_tools": {
+      "label": "Herramientas (MCP)",
+      "keywords": ["tools", "herramientas", "mcp"]
+    },
+    "cowork": {
+      "label": "Cowork",
+      "active": "activo",
+      "tooltip": "Modo Cowork activado - la IA puede ejecutar herramientas de código",
+      "no_directory": "Haz clic para seleccionar carpeta de trabajo",
+      "source_global": "global",
+      "source_project": "proyecto",
+      "source_session": "sesión",
+      "source_none": "ninguno",
+      "use_inherited": "Usar CWD heredado",
+      "select_directory_title": "Seleccionar Carpeta de Trabajo",
+      "select_button": "Seleccionar",
+      "click_to_select": "Haz clic para seleccionar carpeta",
+      "select_directory_hint": "Selecciona una carpeta para las herramientas de código",
+      "missing_directory_warning": "Cowork está activado pero no hay carpeta de trabajo seleccionada. Las herramientas de código están desactivadas."
+    },
+    "skills": {
+      "label": "Skills",
+      "show_in_chat": "Mostrar skills en chat",
+      "panel_title": "Skills",
+      "enabled": "Habilitadas",
+      "disabled": "Deshabilitadas",
+      "empty_enabled": "No hay skills habilitadas",
+      "empty_disabled": "No hay skills deshabilitadas",
+      "scope_global": "global",
+      "scope_project": "proyecto",
+      "requires_cowork": "Las skills solo están disponibles en modo Cowork",
+      "requires_cowork_directory": "Las skills requieren una carpeta de trabajo en modo Cowork",
+      "default_skill_tooltip": "Esta es una skill integrada y no se puede eliminar. Puedes desactivarla si no la quieres en un chat.",
+      "custom_import": {
+        "button": "Añadir Personalizado",
+        "title": "Importar Skill Personalizado",
+        "description": "Importa una skill desde un archivo .zip o .skill que contiene un manifiesto SKILL.md.",
+        "drop_zone": "Arrastra un archivo .zip o .skill aquí, o haz clic para buscar",
+        "browse": "Buscar Archivo",
+        "scope_label": "Ámbito de instalación",
+        "scope_global_desc": "Disponible en todos los chats",
+        "install_button": "Instalar Skill",
+        "success": "Skill \"{{name}}\" instalada correctamente",
+        "error": "Error al instalar la skill: {{message}}",
+        "invalid_file_type": "Solo se aceptan archivos .zip y .skill",
+        "missing_path": "No se pudo leer la ruta local del archivo arrastrado"
+      }
+    },
+    "enabled": "Habilitados",
+    "no_enabled_servers": "No hay servidores habilitados",
+    "disabled_servers_info": "Activa para habilitar",
+    "no_disabled_servers": "No hay servidores deshabilitados"
+  },
+  "present_files": {
+    "install_skill": "Copiar a tus habilidades",
+    "open": "Abrir",
+    "show_in_folder": "Mostrar en carpeta",
+    "missing": "El archivo ya no existe"
+  },
+  "paid_model_chat_warning": {
+    "title": "Aviso sobre Modelo de Pago",
+    "description": "Este modelo consume tokens de OpenRouter. No hace falta que añadas créditos para poder probarlo, pero aún así descontará créditos (OpenRouter tiene unos créditos de prueba, no te los dan pero te dejan estar más o menos -1$)",
+    "cancel": "Cancelar",
+    "continue": "Continuar"
+  },
+  "add_context": {
+    "button_title": "Añadir contexto",
+    "add_from": "Añadir desde {{server}}",
+    "upload_file": "Subir archivo",
+    "loading": "Cargando...",
+    "no_resources": "No hay recursos disponibles",
+    "prompts": "Prompts",
+    "resources": "Recursos",
+    "search_mcp": "Buscar MCP...",
+    "no_results": "No hay servidores coincidentes"
+  },
+  "prompt_modal": {
+    "title": "Introduce los parámetros",
+    "no_arguments": "Este prompt no tiene argumentos",
+    "cancel": "Cancelar",
+    "add": "Añadir prompt"
+  },
+  "preview_modal": {
+    "loading": "Cargando...",
+    "error": "Error",
+    "loading_content": "Cargando contenido...",
+    "error_loading": "Error al cargar el contenido",
+    "no_content": "No hay contenido disponible"
+  },
+  "tool_approval": {
+    "show_parameters": "Mostrar parámetros",
+    "hide_parameters": "Ocultar parámetros",
+    "deny": "Denegar",
+    "approve": "Aprobar",
+    "approve_for_session": "Aprobar para esta sesión"
+  },
+  "tool_approval_warning": {
+    "title": "Ejecución automática habilitada",
+    "description": "Las herramientas se ejecutarán automáticamente sin aprobación para este proveedor ({{provider}})"
+  },
+  "file_mentions": {
+    "autocomplete_placeholder": "Escribe para buscar archivos...",
+    "no_results": "No se encontraron archivos",
+    "drop_to_reference": "Suelta el archivo para referenciarlo",
+    "max_mentions_reached": "Maximo {{count}} menciones de archivo por mensaje"
+  },
+  "todo_panel": {
+    "title": "Tareas",
+    "pending": "{{count}} pendientes",
+    "completed_ratio": "{{completed}}/{{total}}",
+    "in_progress": "{{count}} en progreso"
+  },
+  "background_tasks": {
+    "title": "Tareas en Background",
+    "running_count": "{{count}} ejecutándose",
+    "refresh": "Actualizar",
+    "cleanup": "Limpiar tareas completadas",
+    "no_tasks": "No hay tareas en background",
+    "no_tasks_hint": "Las tareas iniciadas con run_in_background aparecerán aquí",
+    "task_id": "ID",
+    "pid": "PID",
+    "started": "Inicio",
+    "exit_code": "Salida",
+    "output": "Output",
+    "hide_output": "Ocultar",
+    "kill": "Matar",
+    "total": "Total",
+    "completed": "Completadas",
+    "failed": "Fallidas",
+    "killed": "Terminadas",
+    "error_prefix": "Error de tarea",
+    "status": {
+      "running": "ejecutando",
+      "completed": "completada",
+      "failed": "fallida",
+      "killed": "terminada"
+    }
+  },
+  "context_usage": {
+    "compact": "Compactar",
+    "compacting": "Compactando...",
+    "tokens": "tokens",
+    "tokens_used": "Tokens usados",
+    "precision": "Precisión",
+    "precision_real": "Real",
+    "precision_estimated": "Estimado",
+    "tokens_available": "Tokens disponibles",
+    "used_ratio": "Usado/Disponible",
+    "tokens_remaining": "Tokens restantes",
+    "context_unknown": "Context window desconocida para este modelo/proveedor",
+    "compact_success": "Conversación compactada",
+    "compact_success_degraded": "Conversación compactada en modo reducido; algunos detalles pueden haberse resumido",
+    "compact_error": "No se pudo compactar",
+    "compact_error_context_too_long": "No se pudo compactar: la conversación sigue excediendo el límite del modelo incluso tras todas las etapas de reducción. Considera iniciar una nueva sesión."
+  }
+}

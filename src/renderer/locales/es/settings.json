@@ -1,0 +1,219 @@
+{
+  "title": "Configuración",
+  "sections": {
+    "personalization": "Personalización",
+    "appearance": "Apariencia",
+    "security": "Seguridad",
+    "privacy": "Privacidad y Analytics",
+    "ai_configuration": "Configuración de IA",
+    "mcp_configuration": "Configuración de MCP"
+  },
+  "privacy": {
+    "your_id": "Tu ID anónimo"
+  },
+  "language": {
+    "label": "Idioma",
+    "description": "Elige tu idioma preferido",
+    "requires_restart": "Requiere reiniciar la aplicación",
+    "options": {
+      "en": "English",
+      "es": "Español"
+    }
+  },
+  "theme": {
+    "label": "Tema",
+    "description": "Elige cómo se ve la aplicación, o sincroniza con la configuración de tu sistema",
+    "options": {
+      "light": "Claro",
+      "dark": "Oscuro",
+      "system": "Sistema"
+    },
+    "saved": "Tema guardado exitosamente"
+  },
+  "timezone": {
+    "label": "Zona horaria",
+    "description": "Configura la zona horaria para los logs y marcas de tiempo. 'Auto' usa la zona horaria del sistema."
+  },
+  "personalization": {
+    "enable_customization": {
+      "label": "Habilitar personalización",
+      "description": "Personaliza cómo la IA te responde"
+    },
+    "personality": {
+      "label": "Personalidad de la IA",
+      "description": "Establece el estilo y tono que la IA usa al responder",
+      "options": {
+        "default": {
+          "label": "Predeterminado",
+          "description": "Alegre y adaptable"
+        },
+        "cynic": {
+          "label": "Cínico",
+          "description": "Crítico y sarcástico"
+        },
+        "robot": {
+          "label": "Robot",
+          "description": "Eficiente y directo"
+        },
+        "listener": {
+          "label": "Oyente",
+          "description": "Reflexivo y comprensivo"
+        },
+        "nerd": {
+          "label": "Nerd",
+          "description": "Exploratorio y entusiasta"
+        }
+      },
+      "placeholder": "Seleccionar personalidad"
+    },
+    "custom_instructions": {
+      "label": "Instrucciones personalizadas",
+      "placeholder": "Preferencias adicionales de comportamiento, estilo y tono",
+      "description": "Proporciona contexto adicional sobre cómo quieres que se comporte la IA"
+    },
+    "about_you": {
+      "title": "Acerca de ti",
+      "nickname": {
+        "label": "Apodo",
+        "placeholder": "¿Cómo debería llamarte la IA?"
+      },
+      "occupation": {
+        "label": "Ocupación",
+        "placeholder": "ej., Ingeniero de Software"
+      },
+      "more": {
+        "label": "Más sobre ti",
+        "placeholder": "Comparte contexto adicional sobre ti que pueda ayudar a la IA a proporcionar mejores respuestas"
+      }
+    },
+    "save_button": "Guardar Personalización",
+    "saving": "Guardando...",
+    "saved": "Guardado exitosamente"
+  },
+  "security": {
+    "encrypt_api_keys": {
+      "label": "Cifrar Claves API",
+      "description": "Almacena las claves API cifradas usando el almacenamiento seguro de tu sistema (Keychain, DPAPI, o libsecret). Cuando esté habilitado, se te puede solicitar la contraseña del sistema.",
+      "warning": "Al habilitar el cifrado, se te puede solicitar la contraseña del sistema para asegurar las claves API."
+    },
+    "save_button": "Guardar Configuración de Seguridad"
+  },
+  "ai_config": {
+    "title": "Límites de Ejecución de Herramientas Multi-Paso",
+    "description": "Configura cuántos pasos puede dar la IA al usar herramientas. El número real de pasos se calcula dinámicamente según la cantidad de herramientas disponibles.",
+    "base_steps": {
+      "label": "Pasos Base",
+      "description": "Pasos mínimos permitidos (predeterminado: 5)"
+    },
+    "max_steps": {
+      "label": "Pasos Máximos",
+      "description": "Pasos máximos permitidos (predeterminado: 20)"
+    },
+    "save_button": "Guardar Configuración",
+    "how_it_works": {
+      "title": "Cómo funciona:",
+      "formula": "Fórmula: Pasos Base + (Número de Herramientas ÷ 5) × 2",
+      "example": "Con 24 herramientas: {{baseSteps}} + (24 ÷ 5) × 2 = {{result}} pasos",
+      "note": "Previene bucles infinitos mientras permite operaciones complejas"
+    },
+    "mermaid_validation": {
+      "label": "Generación de Diagramas Mermaid",
+      "description": "Permite que la IA genere y valide diagramas Mermaid"
+    },
+    "mcp_discovery": {
+      "label": "Descubrimiento de Servidores MCP",
+      "description": "Permite que la IA sugiera y recomiende servidores MCP de la tienda cuando necesites capacidades adicionales"
+    }
+  },
+  "developer_mode": {
+    "title": "Modo Desarrollador",
+    "label": "Controles Avanzados de Runtime",
+    "recommended": "Automático (Recomendado)",
+    "simple_desc": "Los runtimes se instalan automáticamente en segundo plano. Perfecto para comenzar.",
+    "advanced_desc": "Control total sobre instalación y configuración de runtimes. Muestra detalles técnicos y diálogos de confirmación.",
+    "warning": "El modo avanzado muestra terminología técnica y requiere confirmaciones manuales para instalaciones de runtime."
+  },
+  "runtimes": {
+    "title": "Gestión de Runtimes",
+    "description": "Gestiona runtimes de Node.js y Python para servidores MCP. Solo visible en Modo Desarrollador.",
+    "note": "Esta sección solo está disponible cuando el Modo Desarrollador está activado.",
+    "auto_manage": "Krnl gestiona automáticamente estos entornos de ejecución.",
+    "preference": {
+      "title": "Prioridad de Runtime",
+      "levante": "Preferir Runtimes de Krnl",
+      "levante_desc": "Descarga y gestiona runtimes en ~/krnl/. Permite tracking y limpieza automática.",
+      "system": "Preferir Runtimes del Sistema",
+      "system_desc": "Usa Node/Python del sistema cuando esté disponible. No se rastrea ni gestiona.",
+      "recommended": "Recomendado"
+    },
+    "buttons": {
+      "install_node": "Instalar Node",
+      "install_python": "Instalar Python",
+      "refresh": "Actualizar",
+      "cleanup": "Limpiar No Usados"
+    },
+    "empty_state": "No hay entornos de ejecución instalados aún. Se instalarán automáticamente cuando sea necesario.",
+    "source": "Fuente",
+    "used_by": "Usado por",
+    "servers_count": "servidor",
+    "servers_count_plural": "servidores"
+  },
+  "mcp_config": {
+    "sdk": {
+      "label": "SDK de MCP",
+      "description": "mcp-use: Framework moderno con soporte para Modo Código para reducción de 40-60% de tokens. SDK Oficial: Implementación directa del protocolo.",
+      "options": {
+        "mcp-use": "mcp-use (Recomendado)",
+        "official-sdk": "SDK Oficial"
+      }
+    },
+    "code_mode": {
+      "label": "Modo Código",
+      "description": "Permitir que la IA escriba JavaScript para orquestar múltiples herramientas MCP de forma eficiente"
+    },
+    "executor": {
+      "label": "Ejecutor",
+      "vm_description": "Ejecutor VM local con aislamiento básico. Adecuado para la mayoría de casos.",
+      "e2b_description": "Sandbox E2B basado en la nube con aislamiento completo. Requiere clave API.",
+      "options": {
+        "vm": "VM (Local)",
+        "e2b": "E2B (Sandbox en la Nube)"
+      }
+    },
+    "advanced_options": "Opciones Avanzadas",
+    "vm_timeout": {
+      "label": "Tiempo de Espera VM (ms)",
+      "description": "Tiempo máximo de ejecución (predeterminado: 30000ms)"
+    },
+    "vm_memory": {
+      "label": "Límite de Memoria VM (MB)",
+      "description": "Límite de memoria en MB (predeterminado: 128MB)"
+    },
+    "e2b_api_key": {
+      "label": "Clave API de E2B",
+      "placeholder": "Ingresa la clave API de E2B",
+      "description": "Requerido para el ejecutor E2B. Obtén tu clave API en",
+      "link_text": "e2b.dev"
+    },
+    "save_button": "Guardar Configuración",
+    "saving": "Guardando...",
+    "saved": "Guardado exitosamente",
+    "info_box": {
+      "title": "Acerca del Modo Código",
+      "points": {
+        "orchestration": "El Modo Código permite que la IA escriba código JavaScript para orquestar múltiples llamadas a herramientas MCP de forma eficiente",
+        "token_reduction": "Esto puede reducir el uso de tokens en un 40-60% para flujos de trabajo complejos con múltiples herramientas",
+        "vm_executor": "El ejecutor VM ejecuta código localmente con sandboxing básico (recomendado para la mayoría de usuarios)",
+        "e2b_executor": "El ejecutor E2B proporciona aislamiento completo basado en la nube con mejor seguridad (requiere clave API de pago)",
+        "apply_note": "Los cambios se aplican a nuevas conexiones de servidores MCP"
+      }
+    }
+  },
+  "mcp_tools": {
+    "select_all": "Seleccionar todo",
+    "loading": "Cargando herramientas...",
+    "no_tools": "No hay herramientas disponibles",
+    "warning": "Tienes {{count}} herramientas habilitadas. Considera deshabilitar las que no uses para mejorar el rendimiento (recomendado: <40).",
+    "over_limit": "Tienes {{count}} herramientas habilitadas. Esto excede el límite recomendado de 80 y puede afectar significativamente el rendimiento."
+  }
+}
